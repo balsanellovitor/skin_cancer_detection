@@ -1,0 +1,4 @@
+Resultados Cross-Validation (KNN - cait):
+Acurácia média: 0.6808
+Acurácia Balanceada média: 0.6755
+AUC-ROC média: 0.7353

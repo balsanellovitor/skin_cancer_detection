@@ -1,0 +1,4 @@
+Resultados Cross-Validation (KNN - deit):
+Acurácia média: 0.7097
+Acurácia Balanceada média: 0.7095
+AUC-ROC média: 0.7775

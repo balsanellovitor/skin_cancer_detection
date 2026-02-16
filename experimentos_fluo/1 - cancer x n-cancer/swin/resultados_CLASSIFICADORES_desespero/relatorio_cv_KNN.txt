@@ -1,0 +1,4 @@
+Resultados Cross-Validation (KNN - swin):
+Acurácia média: 0.6856
+Acurácia Balanceada média: 0.6944
+AUC-ROC média: 0.7516

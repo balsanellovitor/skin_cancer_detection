@@ -1,0 +1,4 @@
+Resultados Cross-Validation (SVM - deit):
+Acurácia média: 0.7870
+Acurácia Balanceada média: 0.7889
+AUC-ROC média: 0.8556

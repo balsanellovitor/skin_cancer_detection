@@ -1,0 +1,13 @@
+Relatório de Classificação (SVM - vit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.73      0.74      0.74        82
+   NEV + SEK       0.76      0.75      0.75        88
+
+    accuracy                           0.75       170
+   macro avg       0.75      0.75      0.75       170
+weighted avg       0.75      0.75      0.75       170
+
+Acurácia: 0.7471
+Acurácia Balanceada: 0.7470
+AUC-ROC: 0.8211

@@ -1,0 +1,4 @@
+Resultados Cross-Validation (SVM - tnt):
+Acurácia média: 0.9305
+Acurácia Balanceada média: 0.5000
+AUC-ROC média: 0.7952

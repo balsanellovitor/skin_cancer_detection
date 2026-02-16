@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (tnt) ===
+               precision    recall  f1-score   support
+
+    Carcinoma       0.89      0.37      0.52       155
+Não Carcinoma       0.42      0.91      0.58        79
+
+     accuracy                           0.55       234
+    macro avg       0.66      0.64      0.55       234
+ weighted avg       0.73      0.55      0.54       234
+
+Acurácia Validação (ACC): 0.5513
+Balanced Accuracy Validação (BACC): 0.6396
+
+=== Relatório de Classificação - Teste (tnt) ===
+               precision    recall  f1-score   support
+
+    Carcinoma       0.85      0.71      0.77       143
+Não Carcinoma       0.64      0.80      0.71        92
+
+     accuracy                           0.74       235
+    macro avg       0.74      0.76      0.74       235
+ weighted avg       0.77      0.74      0.75       235
+
+Acurácia Teste (ACC): 0.7447
+Balanced Accuracy Teste (BACC): 0.7553

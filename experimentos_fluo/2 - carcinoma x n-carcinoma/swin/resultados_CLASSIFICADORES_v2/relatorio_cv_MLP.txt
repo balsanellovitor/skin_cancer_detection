@@ -1,0 +1,4 @@
+Cross-Validation Results (MLP - swin):
+Mean accuracy: 0.7648
+Mean Balanced Accuracy: 0.7568
+Mean AUC-ROC: 0.8470

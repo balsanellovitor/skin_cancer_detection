@@ -1,0 +1,4 @@
+Resultados Cross-Validation (SVM - vit):
+Acurácia média: 0.7644
+Acurácia Balanceada média: 0.7643
+AUC-ROC média: 0.8419

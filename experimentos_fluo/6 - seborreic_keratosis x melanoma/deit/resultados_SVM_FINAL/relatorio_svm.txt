@@ -1,0 +1,16 @@
+Relatório de Classificação (deit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.95      1.00      0.97        39
+         SEK       0.00      0.00      0.00         2
+
+    accuracy                           0.95        41
+   macro avg       0.48      0.50      0.49        41
+weighted avg       0.90      0.95      0.93        41
+
+Acurácia (ACC) - Validação: 0.8780
+Acurácia Balanceada (BACC) - Validação: 0.4865
+Acurácia (ACC) - Teste: 0.9512
+Acurácia Balanceada (BACC) - Teste: 0.5000
+AUC-ROC - Validação: 0.7162
+AUC-ROC - Teste: 0.8718

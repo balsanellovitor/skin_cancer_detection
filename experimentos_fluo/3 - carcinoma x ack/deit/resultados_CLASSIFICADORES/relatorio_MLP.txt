@@ -1,0 +1,13 @@
+Relatório de Classificação (MLP - deit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.70      0.84      0.77        82
+   NEV + SEK       0.82      0.67      0.74        88
+
+    accuracy                           0.75       170
+   macro avg       0.76      0.76      0.75       170
+weighted avg       0.76      0.75      0.75       170
+
+Acurácia: 0.7529
+Acurácia Balanceada: 0.7560
+AUC-ROC: 0.8359

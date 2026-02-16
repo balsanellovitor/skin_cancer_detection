@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (tnt) ===
+              precision    recall  f1-score   support
+
+    Melanoma       0.94      0.84      0.89        37
+         SEK       0.25      0.50      0.33         4
+
+    accuracy                           0.80        41
+   macro avg       0.59      0.67      0.61        41
+weighted avg       0.87      0.80      0.83        41
+
+Acurácia Validação (ACC): 0.8049
+Balanced Accuracy Validação (BACC): 0.6689
+
+=== Relatório de Classificação - Teste (tnt) ===
+              precision    recall  f1-score   support
+
+    Melanoma       1.00      0.77      0.87        39
+         SEK       0.18      1.00      0.31         2
+
+    accuracy                           0.78        41
+   macro avg       0.59      0.88      0.59        41
+weighted avg       0.96      0.78      0.84        41
+
+Acurácia Teste (ACC): 0.7805
+Balanced Accuracy Teste (BACC): 0.8846

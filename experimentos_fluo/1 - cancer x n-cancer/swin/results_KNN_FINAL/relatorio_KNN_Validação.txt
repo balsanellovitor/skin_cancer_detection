@@ -1,0 +1,12 @@
+Relatório de Classificação (Validação):
+              precision    recall  f1-score   support
+
+      Câncer       0.78      0.76      0.77       289
+  Não Câncer       0.63      0.66      0.65       180
+
+    accuracy                           0.72       469
+   macro avg       0.71      0.71      0.71       469
+weighted avg       0.73      0.72      0.72       469
+
+Acurácia (Validação): 0.7228
+Acurácia Balanceada (Validação): 0.7112

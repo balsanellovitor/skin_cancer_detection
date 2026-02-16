@@ -1,0 +1,4 @@
+Cross-Validation Results (MLP - vit):
+Mean accuracy: 0.7584
+Mean Balanced Accuracy: 0.7518
+Mean AUC-ROC: 0.8502

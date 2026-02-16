@@ -1,0 +1,4 @@
+Resultados Cross-Validation (MLP - dino):
+Acurácia média: 0.9074
+Acurácia Balanceada média: 0.5801
+AUC-ROC média: 0.8385

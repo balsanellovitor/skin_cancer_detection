@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (vit) ===
+              precision    recall  f1-score   support
+
+      Câncer       0.88      0.71      0.79       122
+  Não Câncer       0.69      0.87      0.77        89
+
+    accuracy                           0.78       211
+   macro avg       0.78      0.79      0.78       211
+weighted avg       0.80      0.78      0.78       211
+
+Acurácia Validação (ACC): 0.7773
+Balanced Accuracy Validação (BACC): 0.7891
+
+=== Relatório de Classificação - Teste (vit) ===
+              precision    recall  f1-score   support
+
+      Câncer       0.79      0.78      0.78       123
+  Não Câncer       0.70      0.70      0.70        88
+
+    accuracy                           0.75       211
+   macro avg       0.74      0.74      0.74       211
+weighted avg       0.75      0.75      0.75       211
+
+Acurácia Teste (ACC): 0.7488
+Balanced Accuracy Teste (BACC): 0.7425

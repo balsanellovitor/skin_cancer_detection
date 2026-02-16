@@ -1,0 +1,4 @@
+Resultados Cross-Validation (KNN - tnt):
+Acurácia média: 0.6985
+Acurácia Balanceada média: 0.6886
+AUC-ROC média: 0.7425

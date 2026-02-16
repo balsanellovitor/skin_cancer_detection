@@ -1,0 +1,13 @@
+Relatório de Classificação (SVM - deit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.84      0.79      0.81       143
+   NEV + SEK       0.70      0.76      0.73        92
+
+    accuracy                           0.78       235
+   macro avg       0.77      0.78      0.77       235
+weighted avg       0.78      0.78      0.78       235
+
+Acurácia: 0.7787
+Acurácia Balanceada: 0.7755
+AUC-ROC: 0.8502

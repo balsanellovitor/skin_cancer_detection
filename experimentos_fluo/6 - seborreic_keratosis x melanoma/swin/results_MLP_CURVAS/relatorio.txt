@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (swin) ===
+              precision    recall  f1-score   support
+
+         SEK       0.91      0.58      0.71       122
+    Melanoma       0.62      0.92      0.74        89
+
+    accuracy                           0.73       211
+   macro avg       0.76      0.75      0.72       211
+weighted avg       0.79      0.73      0.72       211
+
+Acurácia Validação (ACC): 0.7251
+Balanced Accuracy Validação (BACC): 0.7517
+
+=== Relatório de Classificação - Teste (swin) ===
+              precision    recall  f1-score   support
+
+         SEK       0.85      0.76      0.80       123
+    Melanoma       0.71      0.82      0.76        88
+
+    accuracy                           0.78       211
+   macro avg       0.78      0.79      0.78       211
+weighted avg       0.79      0.78      0.78       211
+
+Acurácia Teste (ACC): 0.7820
+Balanced Accuracy Teste (BACC): 0.7871

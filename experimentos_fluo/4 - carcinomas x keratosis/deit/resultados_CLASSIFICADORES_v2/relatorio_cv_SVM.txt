@@ -1,0 +1,4 @@
+Cross-Validation Results (SVM - deit):
+Mean accuracy: 0.7834
+Mean Balanced Accuracy: 0.7803
+Mean AUC-ROC: 0.8581

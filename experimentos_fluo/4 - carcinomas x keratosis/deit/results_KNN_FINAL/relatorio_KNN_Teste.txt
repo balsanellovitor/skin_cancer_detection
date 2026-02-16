@@ -1,0 +1,12 @@
+Relatório de Classificação (Teste):
+              precision    recall  f1-score   support
+
+  Carcinomas       0.78      0.71      0.74       131
+  Queratoses       0.57      0.66      0.61        77
+
+    accuracy                           0.69       208
+   macro avg       0.68      0.69      0.68       208
+weighted avg       0.70      0.69      0.70       208
+
+Acurácia (Teste): 0.6923
+Acurácia Balanceada (Teste): 0.6861

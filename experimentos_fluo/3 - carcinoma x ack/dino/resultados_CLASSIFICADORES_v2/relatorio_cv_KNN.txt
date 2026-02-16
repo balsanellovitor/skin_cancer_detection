@@ -1,0 +1,4 @@
+Cross-Validation Results (KNN - dino):
+Mean accuracy: 0.7208
+Mean Balanced Accuracy: 0.7209
+Mean AUC-ROC: 0.7808

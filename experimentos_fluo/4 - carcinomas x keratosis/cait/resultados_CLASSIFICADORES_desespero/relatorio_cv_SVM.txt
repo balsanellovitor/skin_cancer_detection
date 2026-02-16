@@ -1,0 +1,4 @@
+Resultados Cross-Validation (SVM - cait):
+Acurácia média: 0.7419
+Acurácia Balanceada média: 0.7279
+AUC-ROC média: 0.8245

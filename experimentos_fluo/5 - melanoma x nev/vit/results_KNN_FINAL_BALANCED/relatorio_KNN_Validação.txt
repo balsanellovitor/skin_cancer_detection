@@ -1,0 +1,12 @@
+Relatório de Classificação (Validação):
+              precision    recall  f1-score   support
+
+    Melanoma       0.88      0.92      0.90        24
+       Nevos       0.00      0.00      0.00         3
+
+    accuracy                           0.81        27
+   macro avg       0.44      0.46      0.45        27
+weighted avg       0.78      0.81      0.80        27
+
+Acurácia (Validação): 0.8148
+Acurácia Balanceada (Validação): 0.4583

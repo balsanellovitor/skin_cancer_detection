@@ -1,0 +1,4 @@
+Resultados Cross-Validation (MLP - tnt):
+Acurácia média: 0.9258
+Acurácia Balanceada média: 0.6208
+AUC-ROC média: 0.7887

@@ -1,0 +1,16 @@
+Relatório de Classificação (swin):
+              precision    recall  f1-score   support
+
+  Carcinomas       0.86      0.82      0.84       131
+  Queratoses       0.71      0.77      0.74        77
+
+    accuracy                           0.80       208
+   macro avg       0.78      0.79      0.79       208
+weighted avg       0.80      0.80      0.80       208
+
+Acurácia (ACC) - Validação: 0.7837
+Acurácia Balanceada (BACC) - Validação: 0.7745
+Acurácia (ACC) - Teste: 0.7981
+Acurácia Balanceada (BACC) - Teste: 0.7915
+AUC-ROC - Validação: 0.8745
+AUC-ROC - Teste: 0.8565

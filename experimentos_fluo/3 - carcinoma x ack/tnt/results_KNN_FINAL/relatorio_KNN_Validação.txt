@@ -1,0 +1,12 @@
+Relatório de Classificação (Validação):
+                    precision    recall  f1-score   support
+
+         Carcinoma       0.67      0.73      0.70        73
+Queratose Actínica       0.78      0.73      0.76        97
+
+          accuracy                           0.73       170
+         macro avg       0.73      0.73      0.73       170
+      weighted avg       0.73      0.73      0.73       170
+
+Acurácia (Validação): 0.7294
+Acurácia Balanceada (Validação): 0.7290

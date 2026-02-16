@@ -1,0 +1,13 @@
+Relatório de Classificação (KNN - vit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.74      0.68      0.71       131
+   NEV + SEK       0.52      0.60      0.56        77
+
+    accuracy                           0.65       208
+   macro avg       0.63      0.64      0.63       208
+weighted avg       0.66      0.65      0.65       208
+
+Acurácia: 0.6490
+Acurácia Balanceada: 0.6384
+AUC-ROC: 0.6941

@@ -1,0 +1,13 @@
+Relatório de Classificação (KNN - swin):
+              precision    recall  f1-score   support
+
+    Melanoma       0.68      0.74      0.71        82
+   NEV + SEK       0.74      0.67      0.70        88
+
+    accuracy                           0.71       170
+   macro avg       0.71      0.71      0.71       170
+weighted avg       0.71      0.71      0.71       170
+
+Acurácia: 0.7059
+Acurácia Balanceada: 0.7072
+AUC-ROC: 0.7761

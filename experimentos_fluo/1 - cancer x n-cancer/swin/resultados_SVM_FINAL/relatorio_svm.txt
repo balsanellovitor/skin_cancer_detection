@@ -1,0 +1,16 @@
+Relatório de Classificação (swin):
+              precision    recall  f1-score   support
+
+      Câncer       0.84      0.75      0.80       137
+  Não Câncer       0.70      0.81      0.75        98
+
+    accuracy                           0.77       235
+   macro avg       0.77      0.78      0.77       235
+weighted avg       0.78      0.77      0.78       235
+
+Acurácia (ACC) - Validação: 0.7179
+Acurácia Balanceada (BACC) - Validação: 0.7435
+Acurácia (ACC) - Teste: 0.7745
+Acurácia Balanceada (BACC) - Teste: 0.7790
+AUC-ROC - Validação: 0.8380
+AUC-ROC - Teste: 0.8568

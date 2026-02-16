@@ -1,0 +1,4 @@
+Cross-Validation Results (SVM - tnt):
+Mean accuracy: 0.7708
+Mean Balanced Accuracy: 0.7664
+Mean AUC-ROC: 0.8324

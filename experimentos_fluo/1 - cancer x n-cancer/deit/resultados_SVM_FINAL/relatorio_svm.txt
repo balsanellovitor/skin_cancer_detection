@@ -1,0 +1,16 @@
+Relatório de Classificação (deit):
+              precision    recall  f1-score   support
+
+      Câncer       0.81      0.76      0.78       137
+  Não Câncer       0.69      0.76      0.72        98
+
+    accuracy                           0.76       235
+   macro avg       0.75      0.76      0.75       235
+weighted avg       0.76      0.76      0.76       235
+
+Acurácia (ACC) - Validação: 0.7735
+Acurácia Balanceada (BACC) - Validação: 0.7865
+Acurácia (ACC) - Teste: 0.7574
+Acurácia Balanceada (BACC) - Teste: 0.7571
+AUC-ROC - Validação: 0.8632
+AUC-ROC - Teste: 0.8229

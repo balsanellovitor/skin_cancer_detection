@@ -1,0 +1,13 @@
+Relatório de Classificação (SVM - tnt):
+              precision    recall  f1-score   support
+
+    Melanoma       0.84      0.75      0.79       131
+   NEV + SEK       0.64      0.77      0.70        77
+
+    accuracy                           0.75       208
+   macro avg       0.74      0.76      0.75       208
+weighted avg       0.77      0.75      0.76       208
+
+Acurácia: 0.7548
+Acurácia Balanceada: 0.7572
+AUC-ROC: 0.8235

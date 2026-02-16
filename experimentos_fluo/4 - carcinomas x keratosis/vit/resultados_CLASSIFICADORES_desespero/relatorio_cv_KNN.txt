@@ -1,0 +1,4 @@
+Resultados Cross-Validation (KNN - vit):
+Acurácia média: 0.7003
+Acurácia Balanceada média: 0.6945
+AUC-ROC média: 0.7569

@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (cait) ===
+              precision    recall  f1-score   support
+
+    Melanoma       0.89      0.67      0.76        24
+       Nevos       0.11      0.33      0.17         3
+
+    accuracy                           0.63        27
+   macro avg       0.50      0.50      0.46        27
+weighted avg       0.80      0.63      0.70        27
+
+Acurácia Validação (ACC): 0.6296
+Balanced Accuracy Validação (BACC): 0.5000
+
+=== Relatório de Classificação - Teste (cait) ===
+              precision    recall  f1-score   support
+
+    Melanoma       0.92      0.50      0.65        24
+       Nevos       0.14      0.67      0.24         3
+
+    accuracy                           0.52        27
+   macro avg       0.53      0.58      0.44        27
+weighted avg       0.84      0.52      0.60        27
+
+Acurácia Teste (ACC): 0.5185
+Balanced Accuracy Teste (BACC): 0.5833

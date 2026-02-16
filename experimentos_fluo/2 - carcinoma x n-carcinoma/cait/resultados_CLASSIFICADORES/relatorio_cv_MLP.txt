@@ -1,0 +1,4 @@
+Resultados Cross-Validation (MLP - cait):
+Acurácia média: 0.7240
+Acurácia Balanceada média: 0.7214
+AUC-ROC média: 0.8082

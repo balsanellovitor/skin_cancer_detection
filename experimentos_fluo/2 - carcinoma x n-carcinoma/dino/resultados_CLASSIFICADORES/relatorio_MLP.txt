@@ -1,0 +1,13 @@
+Relatório de Classificação (MLP - dino):
+              precision    recall  f1-score   support
+
+    Melanoma       0.83      0.78      0.81       143
+   NEV + SEK       0.69      0.75      0.72        92
+
+    accuracy                           0.77       235
+   macro avg       0.76      0.77      0.76       235
+weighted avg       0.77      0.77      0.77       235
+
+Acurácia: 0.7702
+Acurácia Balanceada: 0.7666
+AUC-ROC: 0.8193

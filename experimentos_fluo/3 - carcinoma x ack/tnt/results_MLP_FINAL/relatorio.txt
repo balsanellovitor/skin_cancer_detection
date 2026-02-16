@@ -1,0 +1,25 @@
+=== Relatório de Classificação - Validação (tnt) ===
+                    precision    recall  f1-score   support
+
+         Carcinoma       0.88      0.68      0.77        73
+Queratose Actínica       0.80      0.93      0.86        97
+
+          accuracy                           0.82       170
+         macro avg       0.84      0.81      0.81       170
+      weighted avg       0.83      0.82      0.82       170
+
+Acurácia Validação (ACC): 0.8235
+Balanced Accuracy Validação (BACC): 0.8064
+
+=== Relatório de Classificação - Teste (tnt) ===
+                    precision    recall  f1-score   support
+
+         Carcinoma       0.75      0.62      0.68        82
+Queratose Actínica       0.70      0.81      0.75        88
+
+          accuracy                           0.72       170
+         macro avg       0.72      0.71      0.71       170
+      weighted avg       0.72      0.72      0.71       170
+
+Acurácia Teste (ACC): 0.7176
+Balanced Accuracy Teste (BACC): 0.7144

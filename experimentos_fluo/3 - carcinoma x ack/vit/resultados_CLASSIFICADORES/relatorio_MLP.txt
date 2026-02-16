@@ -1,0 +1,13 @@
+Relatório de Classificação (MLP - vit):
+              precision    recall  f1-score   support
+
+    Melanoma       0.77      0.79      0.78        82
+   NEV + SEK       0.80      0.78      0.79        88
+
+    accuracy                           0.79       170
+   macro avg       0.79      0.79      0.79       170
+weighted avg       0.79      0.79      0.79       170
+
+Acurácia: 0.7882
+Acurácia Balanceada: 0.7884
+AUC-ROC: 0.8305
