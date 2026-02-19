@@ -1,4 +1,0 @@
-Resultados Cross-Validation (KNN - dino):
-Acurácia média: 0.6608
-Acurácia Balanceada média: 0.6647
-AUC-ROC média: 0.7216

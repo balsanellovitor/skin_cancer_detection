@@ -1,4 +1,0 @@
-Cross-Validation Results (SVM - vit):
-Mean accuracy: 0.7707
-Mean Balanced Accuracy: 0.7679
-Mean AUC-ROC: 0.8459

@@ -1,0 +1,4 @@
+Cross-Validation Results (SVM - swin):
+Mean accuracy: 0.7760
+Mean Balanced Accuracy: 0.7391
+Mean AUC-ROC: 0.8475

@@ -1,4 +1,0 @@
-Cross-Validation Results (KNN - vit):
-Mean accuracy: 0.7318
-Mean Balanced Accuracy: 0.5561
-Mean AUC-ROC: 0.6088

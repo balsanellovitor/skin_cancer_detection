@@ -1,0 +1,4 @@
+Cross-Validation Results (MLP - cait):
+Mean accuracy: 0.9303
+Mean Balanced Accuracy: 0.5818
+Mean AUC-ROC: 0.7279

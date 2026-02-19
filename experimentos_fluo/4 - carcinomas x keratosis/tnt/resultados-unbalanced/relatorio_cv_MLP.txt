@@ -1,0 +1,4 @@
+Cross-Validation Results (MLP - tnt):
+Mean accuracy: 0.7608
+Mean Balanced Accuracy: 0.7517
+Mean AUC-ROC: 0.8337

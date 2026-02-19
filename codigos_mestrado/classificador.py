@@ -17,15 +17,17 @@ from sklearn.metrics import (
 import matplotlib.pyplot as plt
 
 # ========== Configurações ==========
-USE_BALANCAMENTO = True
+USE_BALANCAMENTO = False
 
-feature_base_folder = "C://Users//admin//Desktop//mestrado//all_features_fluo"
-EXPERIMENTS_ROOT = "C://Users//admin//Desktop//mestrado//experimentos_fluo"
+feature_base_folder = "/home/vitorgabriel/Mestrado/skin_cancer_detection/all_features_fluo/"
+EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos_fluo/"
 experiment_folders = [
     os.path.join(EXPERIMENTS_ROOT, d)
     for d in os.listdir(EXPERIMENTS_ROOT)
     if os.path.isdir(os.path.join(EXPERIMENTS_ROOT, d))
 ]
+
+# models = ["swin"]
 
 models = ["swin", "vit", "tnt", "deit", "cait", "dino"]
 
@@ -95,7 +97,15 @@ def balance_with_kmeans(
             y_balanced.append(y_class)
             continue
 
-        n_clusters = min(max_clusters, n_samples)
+        min_samples_per_cluster = 4
+
+        n_clusters = min(
+            max_clusters,
+            int(np.sqrt(n_samples)),
+            n_samples // min_samples_per_cluster
+        )
+
+        n_clusters = max(n_clusters, 2)
 
         kmeans = KMeans(
             n_clusters=n_clusters,
@@ -115,7 +125,10 @@ def balance_with_kmeans(
         for _ in range(n_to_generate):
             cluster = rng.choice(n_clusters, p=cluster_probs)
             idx = rng.choice(np.where(cluster_labels == cluster)[0])
-            generated_X.append(X_class[idx])
+            centroid = kmeans.cluster_centers_[cluster]
+            alpha = rng.uniform(0, 1)
+            new_sample = X_class[idx] + alpha * (centroid - X_class[idx])
+            generated_X.append(new_sample)
             generated_y.append(cls)
 
         X_balanced.append(np.vstack([X_class, generated_X]))
@@ -153,7 +166,7 @@ for experiment_path in experiment_folders:
  
     for model in models:
         feature_folder = os.path.join(feature_base_folder, model)
-        save_path = os.path.join(experiment_path, model, "resultados_CLASSIFICADORES_v2")
+        save_path = os.path.join(experiment_path, model, "resultados-unbalanced")
         os.makedirs(save_path, exist_ok=True)
 
         print(f"\nCarregando características de: {feature_folder}")

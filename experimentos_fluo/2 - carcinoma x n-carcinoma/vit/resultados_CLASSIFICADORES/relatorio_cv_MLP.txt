@@ -1,4 +1,0 @@
-Resultados Cross-Validation (MLP - vit):
-Acurácia média: 0.7496
-Acurácia Balanceada média: 0.7169
-AUC-ROC média: 0.8256

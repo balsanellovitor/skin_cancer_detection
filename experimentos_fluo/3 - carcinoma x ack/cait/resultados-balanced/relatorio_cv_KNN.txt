@@ -1,0 +1,4 @@
+Cross-Validation Results (KNN - cait):
+Mean accuracy: 0.6722
+Mean Balanced Accuracy: 0.6750
+Mean AUC-ROC: 0.7718

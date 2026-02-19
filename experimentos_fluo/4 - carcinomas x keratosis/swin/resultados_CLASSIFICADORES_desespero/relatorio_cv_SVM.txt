@@ -1,4 +1,0 @@
-Resultados Cross-Validation (SVM - swin):
-Acurácia média: 0.5839
-Acurácia Balanceada média: 0.5000
-AUC-ROC média: 0.5868

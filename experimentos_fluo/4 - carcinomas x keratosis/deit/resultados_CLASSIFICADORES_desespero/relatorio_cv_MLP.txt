@@ -1,4 +1,0 @@
-Resultados Cross-Validation (MLP - deit):
-Acurácia média: 0.7599
-Acurácia Balanceada média: 0.7490
-AUC-ROC média: 0.8609

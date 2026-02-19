@@ -1,0 +1,4 @@
+Cross-Validation Results (SVM - cait):
+Mean accuracy: 0.7563
+Mean Balanced Accuracy: 0.7506
+Mean AUC-ROC: 0.8314

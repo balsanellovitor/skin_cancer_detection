@@ -1,4 +1,0 @@
-Resultados Cross-Validation (MLP - swin):
-Acurácia média: 0.9397
-Acurácia Balanceada média: 0.7208
-AUC-ROC média: 0.9096

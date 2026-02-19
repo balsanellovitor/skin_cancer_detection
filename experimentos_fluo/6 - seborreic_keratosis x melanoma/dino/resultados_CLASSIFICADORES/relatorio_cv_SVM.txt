@@ -1,4 +1,0 @@
-Resultados Cross-Validation (SVM - dino):
-Acurácia média: 0.9259
-Acurácia Balanceada média: 0.4975
-AUC-ROC média: 0.7925
