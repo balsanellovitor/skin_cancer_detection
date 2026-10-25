@@ -49,14 +49,7 @@ def merge_critical_difference_diagrams(
     final_img = Image.new("RGB", (final_width, final_height), bg_color)
     draw = ImageDraw.Draw(final_img)
 
-    # Fonte (fallback automático)
-    try:
-        font = ImageFont.truetype(
-        r"C:/Windows/Fonts/times.ttf",
-        22
-    )
-    except:
-        font = ImageFont.load_default()
+    font = ImageFont.load_default()
 
     y_offset = padding
     img_idx = 0
