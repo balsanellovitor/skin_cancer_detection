@@ -3,6 +3,10 @@ PanDerm Feature Extractor (correto, baseado no builder oficial)
 ================================================================
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # acha config.py
+from config import IMAGES_DIR, FEATURES_DIR, MODELS_DIR, PANDERM_DIR
 import os
 import gc
 import numpy as np
@@ -13,15 +17,15 @@ import torch
 
 import sys
 
-PANDERM_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/PanDerm/classification"
+PANDERM_ROOT = str(PANDERM_DIR / "classification")
 sys.path.insert(0, PANDERM_ROOT)
 
 # =========================================================
 # CONFIG
 # =========================================================
 
-DATA_ROOT  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/imagens"
-SAVE_ROOT  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features"
+DATA_ROOT  = str(IMAGES_DIR)
+SAVE_ROOT  = str(FEATURES_DIR)
 MODEL_TAG = "panderm"
 
 CLASSES = ["BCC", "CCE", "ACK", "SEK", "MEL", "NEV"]
@@ -56,7 +60,7 @@ def load_model():
     from models.builder import get_encoder
 
     args = SimpleNamespace(
-        pretrained_checkpoint="/home/vitorgabriel/Downloads/panderm_bb_data6_checkpoint-499.pth"
+        pretrained_checkpoint=str(MODELS_DIR / "panderm_bb_data6_checkpoint-499.pth")
     )
 
     model, transform = get_encoder(

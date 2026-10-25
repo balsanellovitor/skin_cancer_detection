@@ -25,6 +25,9 @@ Compatibilidade com o pipeline de classificação:
         BCC_features_clip_vitb32.npy, MEL_features_clip_vitb32.npy, ...
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # acha config.py
 import os
 import numpy as np
 import torch
@@ -287,8 +290,9 @@ def create_npy_files(
 # =========================================================
 
 if __name__ == "__main__":
-    base_path = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/imagens"
-    save_root = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features"
+    from config import IMAGES_DIR, FEATURES_DIR
+    base_path = str(IMAGES_DIR)
+    save_root = str(FEATURES_DIR)
     device    = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
 

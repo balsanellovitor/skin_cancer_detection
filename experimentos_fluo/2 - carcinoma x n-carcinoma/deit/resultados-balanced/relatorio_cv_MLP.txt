@@ -1,4 +1,0 @@
-Cross-Validation Results (MLP - deit):
-Mean accuracy: 0.7592
-Mean Balanced Accuracy: 0.7615
-Mean AUC-ROC: 0.8483

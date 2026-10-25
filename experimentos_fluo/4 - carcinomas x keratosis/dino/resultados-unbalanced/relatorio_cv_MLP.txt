@@ -1,4 +1,0 @@
-Cross-Validation Results (MLP - dino):
-Mean accuracy: 0.7735
-Mean Balanced Accuracy: 0.7692
-Mean AUC-ROC: 0.8548

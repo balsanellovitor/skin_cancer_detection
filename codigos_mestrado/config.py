@@ -1,0 +1,23 @@
+"""Caminhos do projeto em um único lugar.
+
+Tudo é calculado a partir da posição deste arquivo, então o projeto pode ser
+movido ou clonado em outra máquina sem editar nenhum script.
+"""
+from pathlib import Path
+
+CODE_DIR = Path(__file__).resolve().parent      # .../codigos_mestrado
+ROOT = CODE_DIR.parent                          # raiz do repositório
+
+# Dados e modelos (fora do git)
+FEATURES_DIR = CODE_DIR / "features"            # <modelo>/<CLASSE>_features_<modelo>.npy
+IMAGES_DIR = CODE_DIR / "imagens"               # <CLASSE>/FLUO_*.jpg
+MODELS_DIR = CODE_DIR / "modelos"               # pesos (DermFoundation, PanDerm)
+PANDERM_DIR = CODE_DIR / "PanDerm"              # código de terceiros
+
+# Saídas (fora do git)
+EXPERIMENTS_DIR = ROOT / "experimentos"
+E01_DIR = EXPERIMENTS_DIR / "E01_binario"       # resultados das tarefas binárias
+VIZ_DIR = EXPERIMENTS_DIR / "visualizacao_features"
+
+# Figuras do teste de Friedman (versionadas)
+FRIEDMAN_DIR = ROOT / "teste_de_friedman"

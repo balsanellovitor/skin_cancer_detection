@@ -19,8 +19,9 @@ import matplotlib.pyplot as plt
 # ========== Configurações ==========
 USE_BALANCAMENTO = True
 
-feature_base_folder = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features/"
-EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos/E01_binario/"
+from config import FEATURES_DIR, E01_DIR
+feature_base_folder = str(FEATURES_DIR)
+EXPERIMENTS_ROOT = str(E01_DIR)
 experiment_folders = [
     os.path.join(EXPERIMENTS_ROOT, d)
     for d in os.listdir(EXPERIMENTS_ROOT)

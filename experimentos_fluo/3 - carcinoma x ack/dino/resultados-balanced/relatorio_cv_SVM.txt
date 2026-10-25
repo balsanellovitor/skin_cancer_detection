@@ -1,4 +1,0 @@
-Cross-Validation Results (SVM - dino):
-Mean accuracy: 0.7770
-Mean Balanced Accuracy: 0.7759
-Mean AUC-ROC: 0.8654

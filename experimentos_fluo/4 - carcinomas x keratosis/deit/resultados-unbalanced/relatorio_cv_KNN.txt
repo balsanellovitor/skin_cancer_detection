@@ -1,4 +1,0 @@
-Cross-Validation Results (KNN - deit):
-Mean accuracy: 0.7202
-Mean Balanced Accuracy: 0.7143
-Mean AUC-ROC: 0.7747

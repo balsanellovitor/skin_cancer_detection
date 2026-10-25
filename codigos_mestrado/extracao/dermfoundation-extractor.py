@@ -17,6 +17,10 @@ Correções aplicadas:
     5. Processamento sequencial sem workers paralelos
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # acha config.py
+from config import IMAGES_DIR, FEATURES_DIR, MODELS_DIR
 import os
 import gc
 import numpy as np
@@ -41,8 +45,8 @@ from huggingface_hub import hf_hub_download
 # CONFIG
 # =========================================================
 
-DATA_ROOT  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/imagens"
-SAVE_ROOT  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features"
+DATA_ROOT  = str(IMAGES_DIR)
+SAVE_ROOT  = str(FEATURES_DIR)
 MODEL_TAG  = "dermfoundation"
 CLASSES    = ["BCC", "CCE", "ACK", "SEK", "MEL", "NEV"]
 
@@ -89,7 +93,7 @@ def image_to_example(path):
 # CARREGAMENTO DO MODELO
 # =========================================================
 
-def load_model(local_dir="/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/modelos/dermfoundation"):
+def load_model(local_dir=str(MODELS_DIR / "dermfoundation")):
     """
     Baixa apenas os arquivos essenciais do SavedModel
     (evita snapshot_download que traz arquivos extras).

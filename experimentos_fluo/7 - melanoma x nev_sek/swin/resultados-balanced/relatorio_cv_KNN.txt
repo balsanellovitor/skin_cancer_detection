@@ -1,4 +1,0 @@
-Cross-Validation Results (KNN - swin):
-Mean accuracy: 0.5410
-Mean Balanced Accuracy: 0.6646
-Mean AUC-ROC: 0.7495

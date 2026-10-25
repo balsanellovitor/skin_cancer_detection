@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # acha config.py
 import os
 import numpy as np
 import torch
@@ -100,10 +103,11 @@ def extract_biomedclip_features(
 # =========================================================
 
 if __name__ == "__main__":
+    from config import IMAGES_DIR, FEATURES_DIR
     extract_biomedclip_features(
-        data_root  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/imagens",
+        data_root  = str(IMAGES_DIR),
         classes    = ["BCC", "CCE", "ACK", "SEK", "MEL", "NEV"],
-        save_root  = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features",
+        save_root  = str(FEATURES_DIR),
         model_tag  = "biomedclip",
         batch_size = 64,
         device     = "cuda" if torch.cuda.is_available() else "cpu",

@@ -121,3 +121,16 @@ skin_cancer_detection/
 **Decisão tomada por mim (reversível):** `experimentos_fluo_complex/` foi para `experimentos/E01_binario/` (acessível) e não para o backup, porque o `classificador.py` lê e grava nele. Só o `_backup` foi arquivado.
 
 **Pendências:** `DUES/`, `experimentos_alt/`, `experimentos_desbalanceamento/`, `feature_viz/`, `PanDerm/`, `smadt.py`, `tarefas_de_testes.py`, `medicao_memoria.py`, `padrao_desbalanceamento.py` continuam no lugar; as remoções de `all_features_fluo/` e `experimentos_fluo/1..7` continuam **sem commit**; `latex_creater.py`, `classificador-aug.py` e `friedman.py` ainda têm caminhos do Windows.
+
+---
+
+## 8. Ajustes antes do push (25/10/2026)
+
+- **Remoções antigas:** `all_features_fluo/` e `experimentos_fluo/1..7` (1163 arquivos) foram deixadas para trás: a remoção entra no commit; o histórico do git preserva os arquivos.
+- **Fora da dissertação** (decisão do autor) → `arquivo/paralelos/`, no `.gitignore`: `DUES/`, `experimentos_alt/`, `experimentos_desbalanceamento/`, `feature_viz/`, dados MNIST, `tarefas_de_testes.py`, `padrao_desbalanceamento.py`. `PanDerm/` continua em `codigos_mestrado/` (o extrator precisa dele), ignorado pelo git.
+- **Mantido:** só o script de visualização de features → `codigos_mestrado/visualizacao/visualizar_features.py` (saída em `experimentos/visualizacao_features/`).
+- **`config.py`** criado; `classificador.py`, extratores, visualização e análises usam `config.py` (sem caminhos absolutos nem do Windows).
+- **Análises** em `codigos_mestrado/analise/`: `friedman.py` (tarefa 6, `resultados-balanced`, ignora pastas `--`), `latex_creater.py` (tarefa 7) e `image_combiner.py` (lê `teste_de_friedman/`).
+- **Arquivados:** `classificador-aug.py`, `extrator.py` (versões do Windows) e `smadt.py`, `pesquisa.py` (protótipo ViT+GNN, caminho do Windows, exige `torch_geometric`).
+- **Checkpoint PanDerm** (343 MB) movido de `~/Downloads/` para `codigos_mestrado/modelos/`.
+- **Pendente de decisão:** `medicao_memoria.py` e `custo_computacional_resultados/` (custo computacional dos backbones) ficaram em `codigos_mestrado/`.

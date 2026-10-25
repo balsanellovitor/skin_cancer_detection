@@ -1,4 +1,0 @@
-Cross-Validation Results (KNN - tnt):
-Mean accuracy: 0.9259
-Mean Balanced Accuracy: 0.4975
-Mean AUC-ROC: 0.6423
