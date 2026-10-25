@@ -1,0 +1,85 @@
+# Plano de Organização do Repositório — skin_cancer_detection
+
+> Status: **PROPOSTA REVISADA** (nenhum arquivo foi movido ou apagado ainda).
+> Diagnóstico: 25/10/2026 · Revisão com as decisões do autor: 25/10/2026
+
+---
+
+## 1. Decisões já tomadas
+
+| # | Decisão |
+|---|---|
+| D1 | **Classificador binário oficial: `codigos_mestrado/classificador.py`.** É o único que gerou resultados usados na dissertação. |
+| D2 | `classificador-complexo`, `-otimizacao`, `-basic`/`classificador2`, `-GNN` → `arquivo/` (exploração de estratégias K-Means, não usada). |
+| D3 | **Tudo de few-shot / zero-shot → backup** (`arquivo/`): pasta `zero-shot/`, scripts `multi-class-*`, `gnn_refiner*`, `view.py`, `fewshot_results*`, `results/`, `results_multiclass/`, `results_*` do few-shot. |
+| D4 | `experimentos_fluo_complex/` **e** `experimentos_fluo_complex_backup/` → backup (ver ponto de atenção A1). |
+| D5 | **Features atuais:** `codigos_mestrado/few-shot/features/` (é de onde o `classificador.py` lê). `all_features_fluo/` e `experimentos_fluo/1..7` foram descartados. |
+| D6 | **Unificar o repositório `few-shot` no `skin_cancer_detection`.** O `.git` de 2,8 GB é arquivado, não apagado. |
+
+## 2. Pontos de atenção (a confirmar antes de mover)
+
+- **A1 — Resultados do `classificador.py`.** Eles estão em `experimentos_fluo_complex/<tarefa>/<modelo>/resultados-{balanced,unbalanced}`. Como você usa **só** esses resultados, arquivá-los significa que a dissertação passa a apontar para `arquivo/`. Proposta: mover para `experimentos/E01_binario/` (acessível) e arquivar só o `_backup`.
+- **A2 — `few-shot/features/` e `few-shot/data/` não podem ir para o backup junto com o código few-shot**: o `classificador.py` depende das features (137 MB), e os extratores dependem das imagens (625 MB). Proposta: `dados/features/` e `dados/imagens/`.
+- **A3 — `few-shot/extractors/`** (gera as features) é few-shot só pelo local; na prática é a **extração**, usada pelo pipeline oficial. Proposta: `src/extracao/`.
+- **A4 — `few-shot/models/dermfoundation` (2 GB)** é necessário para extrair features do DermFoundation. Proposta: `modelos/` (fora do git).
+- **A5 — Pendentes sem decisão:** `DUES/`, `experimentos_alt/` (31 tarefas "melanoma x …"), `experimentos_desbalanceamento/`, `feature_viz/`, `PanDerm/`, `medicao_memoria.py`, `padrao_desbalanceamento.py`, `tarefas_de_testes.py`, `teste*.py`, `zero-1/2.py`, `smadt.py`.
+- **A6 — Segurança:** a maior parte do trabalho de fev–out/2026 **só existe neste computador** (repo raiz: último push 19/02; few-shot: 08/06). A etapa 0 abaixo resolve isso.
+
+## 3. Estrutura proposta
+
+```
+skin_cancer_detection/
+├── README.md                    # visão geral + como reproduzir
+├── REGISTRO_EXPERIMENTOS.md     # ID | data | script | commit | parâmetros | saída | conclusão
+├── requirements.txt
+├── .gitignore                   # dados, modelos, experimentos, arquivo, *.npy, *.pth, __pycache__
+├── config.py                    # TODOS os caminhos (hoje são absolutos e fixos nos scripts)
+│
+├── src/                         # código ativo (versionado)
+│   ├── extracao/                # extrator.py + few-shot/extractors/*.py   (A3)
+│   ├── binario/                 # classificador.py   (D1)
+│   └── analise/                 # friedman.py, pesquisa.py, latex_creater.py, image_combiner.py
+│
+├── dados/                       # fora do git
+│   ├── features/                # ← few-shot/features   (D5, A2)
+│   └── imagens/                 # ← few-shot/data       (A2)
+├── modelos/                     # fora do git  ← few-shot/models (A4)
+├── experimentos/                # saídas (fora do git)
+│   └── E01_binario/             # ← experimentos_fluo_complex   (A1)
+├── referencias/                 # PDFs + comparacao_estado_da_arte + teste_de_friedman
+│
+└── arquivo/                     # backup — nada é apagado
+    ├── scripts_antigos/         # classificador-{complexo,otimizacao,basic,GNN}, classificador2, teste*.py, ...
+    ├── fewshot/                 # zero-shot/, multi-class-*, gnn_refiner*, view.py, depracated/   (D3)
+    ├── resultados_fewshot/      # fewshot_results*, results, results_multiclass, results_* do few-shot
+    ├── experimentos_fluo_complex_backup/
+    └── few-shot.git/            # o .git de 2,8 GB   (D6)
+```
+
+## 4. Gerência de configuração (git)
+
+1. Remover o `.git` **vazio** de `codigos_mestrado/` (zero commits; nada se perde).
+2. Unificar `few-shot` (D6): o código entra no repo principal; o `.git` antigo vai para `arquivo/few-shot.git/`. O GitHub `balsanellovitor/few-shot` permanece como histórico.
+3. `.gitignore` para dados, modelos, experimentos, `arquivo/`, `*.npy`, `*.pth`, `__pycache__`, `desktop.ini`, `*.log`.
+4. **Repo raiz é público no GitHub**: antes do push, decidir o que pode ir (PDFs de artigos de terceiros, `PanDerm/`).
+5. Commits pequenos; **tags** nos marcos (`qualificacao`, `defesa`).
+6. Backup dos dados/modelos grandes fora do git (HD externo/Drive).
+
+## 5. Execução em etapas (cada uma só com a sua aprovação)
+
+| Etapa | Ação | Risco |
+|---|---|---|
+| 0 | Commit de segurança do código atual (sem dados grandes) + `git push` se você autorizar | nenhum |
+| 1 | `.gitignore`, `README.md`, `REGISTRO_EXPERIMENTOS.md`, `requirements.txt` | nenhum |
+| 2 | Arquivar `few-shot/.git` e remover o `.git` vazio de `codigos_mestrado/` | baixo |
+| 3 | Criar pastas e **mover** (não copiar, não apagar) conforme seção 3 | médio |
+| 4 | `config.py` + trocar os caminhos absolutos no `classificador.py` e nos extratores; rodar para validar | médio |
+| 5 | `LEIAME.md` por experimento + preencher o registro | nenhum |
+| 6 | Commit final + tag `organizacao-2026-10` | nenhum |
+
+## 6. Perguntas em aberto
+
+1. **A1:** posso mover `experimentos_fluo_complex/` para `experimentos/E01_binario/` (acessível) em vez de `arquivo/`?
+2. **A2–A4:** concorda em manter `features`, `imagens`, `extractors` e `models` fora do backup?
+3. **A5:** `DUES/`, `experimentos_alt/`, `experimentos_desbalanceamento/`, `feature_viz/`, `PanDerm/` e os scripts soltos fazem parte da dissertação?
+4. Posso fazer a etapa 0 (commit de segurança) e dar `push`?

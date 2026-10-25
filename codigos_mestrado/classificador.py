@@ -17,33 +17,32 @@ from sklearn.metrics import (
 import matplotlib.pyplot as plt
 
 # ========== Configurações ==========
-USE_BALANCAMENTO = False
+USE_BALANCAMENTO = True
 
-feature_base_folder = "/home/vitorgabriel/Mestrado/skin_cancer_detection/all_features_fluo/"
-EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos_fluo/"
+feature_base_folder = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features/"
+EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos_fluo_complex/"
 experiment_folders = [
     os.path.join(EXPERIMENTS_ROOT, d)
     for d in os.listdir(EXPERIMENTS_ROOT)
     if os.path.isdir(os.path.join(EXPERIMENTS_ROOT, d))
 ]
 
-# models = ["swin"]
-
+models = ["swin"]
 models = ["swin", "vit", "tnt", "deit", "cait", "dino"]
 
 # classe_1 = ["CCE", "BCC"]
 # classe_0 = ["SEK", "NEV", "ACK", "MEL"]
 
 EXPERIMENT_CLASSES = {
-    "1 - cancer x n-cancer": (["CCE", "BCC", "MEL"], ["ACK", "SEK", "NEV"]),
-    "2 - carcinoma x n-carcinoma": (["CCE", "BCC"], ["ACK", "SEK", "NEV", "MEL"]),
-    "3 - carcinoma x ack": (["CCE", "BCC"], ["ACK"]),
-    "4 - carcinomas x keratosis": (["CCE", "BCC"], ["ACK", "SEK"]),
-    "5 - melanoma x nev": (["MEL"], ["NEV"]),
-    "6 - seborreic_keratosis x melanoma": (["MEL"], ["SEK"]),
-    "7 - melanoma x nev_sek": (["MEL"], ["SEK", "NEV"]),
+    #    "1 - cancer x n-cancer": (["CCE", "BCC", "MEL"], ["ACK", "SEK", "NEV"]),
+    #    "2 - carcinoma x n-carcinoma": (["CCE", "BCC"], ["ACK", "SEK", "NEV", "MEL"]),
+    #    "3 - carcinoma x ack": (["CCE", "BCC"], ["ACK"]),
+    #    "4 - carcinomas x keratosis": (["CCE", "BCC"], ["ACK", "SEK"]),
+    #    "5 - melanoma x nev": (["MEL"], ["NEV"]),
+         "6 - seborreic_keratosis x melanoma": (["MEL"], ["SEK"]),
+         "7 - melanoma x nev_sek": (["MEL"], ["SEK", "NEV"]),
+    #    "8 - melanoma x ack": (["MEL"], ["BCC"]),
 }
-
 
 # ========== Funções Auxiliares ==========
     
@@ -75,37 +74,36 @@ def normalize_z_max(X, scaler=None):
 
 
 def balance_with_kmeans(
-    X, y,
+    X,
+    y,
     max_clusters=10,
     random_state=42
 ):
-    
+
     unique_classes, class_counts = np.unique(y, return_counts=True)
-    max_samples = class_counts.max()
+    target = class_counts.min()
 
-    X_balanced = []
-    y_balanced = []
-
+    print("Aplicando K-means...")
     rng = np.random.default_rng(random_state)
 
+    X_out = []
+    y_out = []
+
     for cls, n_samples in zip(unique_classes, class_counts):
+
         X_class = X[y == cls]
         y_class = y[y == cls]
 
-        if n_samples >= max_samples:
-            X_balanced.append(X_class)
-            y_balanced.append(y_class)
+        if n_samples <= target:
+            X_out.append(X_class)
+            y_out.append(y_class)
             continue
-
-        min_samples_per_cluster = 4
 
         n_clusters = min(
             max_clusters,
             int(np.sqrt(n_samples)),
-            n_samples // min_samples_per_cluster
+            max(2, n_samples // 4)
         )
-
-        n_clusters = max(n_clusters, 2)
 
         kmeans = KMeans(
             n_clusters=n_clusters,
@@ -113,29 +111,52 @@ def balance_with_kmeans(
             n_init=10
         )
 
-        cluster_labels = kmeans.fit_predict(X_class)
-        n_to_generate = max_samples - n_samples
+        labels = kmeans.fit_predict(X_class)
+        centers = kmeans.cluster_centers_
 
-        cluster_sizes = np.bincount(cluster_labels)
-        cluster_probs = cluster_sizes / cluster_sizes.sum()
+        cluster_sizes = np.bincount(labels)
 
-        generated_X = []
-        generated_y = []
+        quota = np.floor(
+            cluster_sizes / cluster_sizes.sum() * target
+        ).astype(int)
 
-        for _ in range(n_to_generate):
-            cluster = rng.choice(n_clusters, p=cluster_probs)
-            idx = rng.choice(np.where(cluster_labels == cluster)[0])
-            centroid = kmeans.cluster_centers_[cluster]
-            alpha = rng.uniform(0, 1)
-            new_sample = X_class[idx] + alpha * (centroid - X_class[idx])
-            generated_X.append(new_sample)
-            generated_y.append(cls)
+        selected = []
 
-        X_balanced.append(np.vstack([X_class, generated_X]))
-        y_balanced.append(np.hstack([y_class, generated_y]))
+        for c in range(n_clusters):
+            idx = np.where(labels == c)[0]
 
-    return np.vstack(X_balanced), np.hstack(y_balanced)
+            if len(idx) == 0:
+                continue
 
+            k = min(quota[c], len(idx))
+            if k == 0:
+                continue
+
+            centroid = centers[c]
+
+            dist = np.linalg.norm(X_class[idx] - centroid, axis=1)
+            chosen = idx[np.argsort(dist)[:k]]
+
+            selected.extend(chosen)
+
+
+        selected = np.array(selected)
+        if len(selected) < target:
+            remaining = np.setdiff1d(np.arange(n_samples), selected)
+            extra = rng.choice(
+                remaining,
+                target - len(selected),
+                replace=False
+            )
+            selected = np.concatenate([selected, extra])
+
+        elif len(selected) > target:
+            selected = rng.choice(selected, target, replace=False)
+
+        X_out.append(X_class[selected])
+        y_out.append(y_class[selected])
+
+    return np.vstack(X_out), np.hstack(y_out)
 
 # ========== Execução Principal ==========
 
@@ -166,7 +187,7 @@ for experiment_path in experiment_folders:
  
     for model in models:
         feature_folder = os.path.join(feature_base_folder, model)
-        save_path = os.path.join(experiment_path, model, "resultados-unbalanced")
+        save_path = os.path.join(experiment_path, model, "resultados-balanced")
         os.makedirs(save_path, exist_ok=True)
 
         print(f"\nCarregando características de: {feature_folder}")
@@ -184,9 +205,9 @@ for experiment_path in experiment_folders:
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
         classifiers = {
-            "SVM": SVC(probability=True, random_state=42),
-            "KNN": KNeighborsClassifier(),
-            "MLP": MLPClassifier(random_state=42)
+             "SVM": SVC(probability=True, random_state=42),
+             "KNN": KNeighborsClassifier(),
+             "MLP": MLPClassifier()
         }
 
         for clf_name, clf_proto in classifiers.items():
