@@ -133,4 +133,42 @@ skin_cancer_detection/
 - **Análises** em `codigos_mestrado/analise/`: `friedman.py` (tarefa 6, `resultados-balanced`, ignora pastas `--`), `latex_creater.py` (tarefa 7) e `image_combiner.py` (lê `teste_de_friedman/`).
 - **Arquivados:** `classificador-aug.py`, `extrator.py` (versões do Windows) e `smadt.py`, `pesquisa.py` (protótipo ViT+GNN, caminho do Windows, exige `torch_geometric`).
 - **Checkpoint PanDerm** (343 MB) movido de `~/Downloads/` para `codigos_mestrado/modelos/`.
-- **Pendente de decisão:** `medicao_memoria.py` e `custo_computacional_resultados/` (custo computacional dos backbones) ficaram em `codigos_mestrado/`.
+- **Decidido:** `medicao_memoria.py` e `custo_computacional_resultados/` ficam em `codigos_mestrado/` (revisão do artigo); ver seção 9.
+
+---
+
+## 9. Renomeações (25/10/2026)
+
+Padrão: `snake_case`, sem acentos/espaços/hífens, nome pelo que o arquivo **faz**. Feito com `git mv` (histórico preservado).
+`medicao_*` e `custo_computacional_resultados/` foram **mantidos** em `codigos_mestrado/` (uso na revisão do artigo).
+
+| Antes | Depois |
+|---|---|
+| `codigos_mestrado/classificador.py` | `codigos_mestrado/classificador_binario.py` |
+| `codigos_mestrado/medicao_memoria.py` | `codigos_mestrado/medicao_custo_computacional.py` |
+| `arquivo/paralelos/padrao_desbalanceamento.py` (restaurado) | `codigos_mestrado/comparacao_desbalanceamento.py` |
+| `extracao/features-extractor.py` | `extracao/extrator_transformers.py` |
+| `extracao/features-extractor-cnn.py` | `extracao/extrator_cnn.py` |
+| `extracao/biomed-extractor.py` | `extracao/extrator_biomedclip.py` |
+| `extracao/dermfoundation-extractor.py` | `extracao/extrator_dermfoundation.py` |
+| `extracao/panderm-extractor.py` | `extracao/extrator_panderm.py` |
+| `analise/friedman.py` | `analise/teste_friedman.py` |
+| `analise/latex_creater.py` | `analise/gerar_tabela_latex.py` |
+| `analise/image_combiner.py` | `analise/combinar_diagramas.py` |
+| `teste_de_friedman/tarefa_N.png` | `figuras/friedman/diagrama_cd_tarefa_N.png` |
+| `comparacao_estado_da_arte/` | `referencias/estado_da_arte/` (script e PDFs renomeados) |
+| `PLANO_DE_ORGANIZACAO.md`, `REGISTRO_EXPERIMENTOS.md` | `docs/plano_organizacao.md`, `docs/registro_experimentos.md` |
+| `arquivo/scripts_antigos/classificador-complexo.py` | `classificador_kmeans_ablacao.py` |
+| `arquivo/scripts_antigos/classificador-otimizacao.py` | `classificador_kmeans_rapido.py` |
+| `arquivo/scripts_antigos/classificador-basic.py` | `classificador_kmeans_estrategias.py` |
+| `arquivo/scripts_antigos/classificador-GNN.py` | `classificador_sem_balanceamento.py` (não tinha GNN) |
+| `arquivo/scripts_antigos/classificador-aug.py`, `extrator.py` | `classificador_aug_windows.py`, `extrator_legado.py` |
+| `arquivo/rascunhos/teste-de-execucao.py`, `teste.py`, `zero-1/2.py`, `pesquisa.py` | `teste_execucao.py`, `teste_carga_mel_sek.py`, `zero_shot_rascunho_1/2.py`, `prototipo_vit_gnn.py` |
+| `arquivo/fewshot/zero-shot/` | `arquivo/fewshot/protocolo_loco/` (os scripts são few-shot, não zero-shot) |
+| `…/classificador.py`, `-geometrico`, `-v1`, `-v1---` | `fewshot_loco_baseline.py`, `_prototipos.py`, `_ablacao.py`, `_ablacao_com_nev.py` |
+| `arquivo/fewshot/codigo_few-shot/multi-class-{closed,openset,simplified}.py` | `codigo_fewshot/fewshot_multiclasse_{fechado,aberto,simplificado}.py` |
+| `…/depracated/{binary,clip-multi-class}.py` | `…/deprecated/{fewshot_binario,clip_multiclasse}.py` |
+
+**Duplicados idênticos removidos** (mesmo MD5, continuam no histórico do git): `classificador2.py` (= `classificador-basic.py`), `teste_dadaset_menor.py` (= `smadt.py`), `multi-class-simplifiedv1.py` (= `multi-class-simplified.py`).
+
+**Não renomeado:** as pastas de resultados dentro de `experimentos/` (ex.: `6 - seborreic_keratosis x melanoma`), porque o `classificador_binario.py` as encontra por esse nome em `EXPERIMENT_CLASSES` e elas estão fora do git.

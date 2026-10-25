@@ -92,16 +92,16 @@ def merge_critical_difference_diagrams(
 # ==========================
 if __name__ == "__main__":
     image_list = [
-        str(FRIEDMAN_DIR / "tarefa_1.png"),
-        str(FRIEDMAN_DIR / "tarefa_2.png"),
-        str(FRIEDMAN_DIR / "tarefa_3.png"),
-        str(FRIEDMAN_DIR / "tarefa_4.png"),
+        str(FRIEDMAN_DIR / "diagrama_cd_tarefa_1.png"),
+        str(FRIEDMAN_DIR / "diagrama_cd_tarefa_2.png"),
+        str(FRIEDMAN_DIR / "diagrama_cd_tarefa_3.png"),
+        str(FRIEDMAN_DIR / "diagrama_cd_tarefa_4.png"),
 
     ]
 
     merge_critical_difference_diagrams(
         image_paths=image_list,
         n_cols=2,
-        output_path=str(FRIEDMAN_DIR / "roc_combined1-4.png"),
+        output_path=str(FRIEDMAN_DIR / "diagrama_cd_tarefas_1_4.png"),
         dpi=300
     )

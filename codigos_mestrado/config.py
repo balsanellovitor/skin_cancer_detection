@@ -17,7 +17,9 @@ PANDERM_DIR = CODE_DIR / "PanDerm"              # código de terceiros
 # Saídas (fora do git)
 EXPERIMENTS_DIR = ROOT / "experimentos"
 E01_DIR = EXPERIMENTS_DIR / "E01_binario"       # resultados das tarefas binárias
+E03_DIR = EXPERIMENTS_DIR / "E03_desbalanceamento"  # comparação com SMOTE/ADASYN/focal etc.
+CUSTO_DIR = CODE_DIR / "custo_computacional_resultados"  # custo dos backbones (artigo)
 VIZ_DIR = EXPERIMENTS_DIR / "visualizacao_features"
 
-# Figuras do teste de Friedman (versionadas)
-FRIEDMAN_DIR = ROOT / "teste_de_friedman"
+# Figuras (versionadas)
+FRIEDMAN_DIR = ROOT / "figuras" / "friedman"   # diagramas de diferença crítica

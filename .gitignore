@@ -3,7 +3,6 @@ experimentos/
 codigos_mestrado/features/
 codigos_mestrado/imagens/
 codigos_mestrado/modelos/
-codigos_mestrado/custo_computacional_resultados/
 
 # Código de terceiros (PanDerm) — baixar do repositório original
 codigos_mestrado/PanDerm/
@@ -14,7 +13,7 @@ arquivo/experimentos_fluo_complex_backup/
 arquivo/resultados_fewshot/
 arquivo/few-shot.git/
 arquivo/logs/
-arquivo/fewshot/codigo_few-shot/features_view/
+arquivo/fewshot/codigo_fewshot/features_view/
 
 # Artefatos
 __pycache__/

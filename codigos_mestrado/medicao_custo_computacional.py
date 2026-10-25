@@ -17,14 +17,14 @@ Saídas (OUT_DIR): system_info.json, backbones_cost.csv, pipeline_cost.csv,
 scalability.csv, scalability.png e resumo_custo.txt (frases prontas para o texto,
 com os números medidos).
 
-Requer teste_desbalanceamento.py na mesma pasta (reaproveita o carregamento de
+Requer comparacao_desbalanceamento.py na mesma pasta (reaproveita o carregamento de
 dados, a normalização, o K-Means do baseline e os classificadores).
 
 Uso
-  python custo_computacional.py                       # tudo
-  python custo_computacional.py --device cpu          # forçar CPU
-  python custo_computacional.py --image-dir "D:/FLUO/base-completa/BCC"
-  python custo_computacional.py --skip-backbones      # só balanceamento/classificadores
+  python medicao_custo_computacional.py                       # tudo
+  python medicao_custo_computacional.py --device cpu          # forçar CPU
+  python medicao_custo_computacional.py --image-dir "<pasta com imagens>"
+  python medicao_custo_computacional.py --skip-backbones      # só balanceamento/classificadores
 Dependências: numpy, pandas, scikit-learn, matplotlib, psutil; torch e timm para os
 backbones.
 
@@ -46,6 +46,7 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config import CUSTO_DIR
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
@@ -445,7 +446,7 @@ def parse_args():
     p.add_argument("--experiments", default="", help="números, ex.: 1,5,7")
     p.add_argument("--feature-folder", default="")
     p.add_argument("--image-dir", default="", help="pasta com imagens reais para medir o pré-processamento")
-    p.add_argument("--out-dir", default="custo_computacional_resultados")
+    p.add_argument("--out-dir", default=str(CUSTO_DIR))
     p.add_argument("--n-rep", type=int, default=3, help="repetições (backbones: usar 50 ou mais)")
     p.add_argument("--n-warmup", type=int, default=5)
     p.add_argument("--scal-exp", default="1 - cancer x n-cancer")
@@ -487,9 +488,9 @@ def main():
 
     if not (a.skip_pipeline and a.skip_scalability):
         try:
-            import teste_desbalanceamento as pm
+            import comparacao_desbalanceamento as pm
         except ImportError:
-            print("[ERRO] teste_desbalanceamento.py precisa estar na mesma pasta.")
+            print("[ERRO] comparacao_desbalanceamento.py precisa estar na mesma pasta.")
             return
         folder = a.feature_folder or pm.FEATURE_BASE_FOLDER
         nums = [t.strip() for t in a.experiments.split(",") if t.strip()]
