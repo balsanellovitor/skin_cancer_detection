@@ -1,19 +1,14 @@
 # Dados, modelos e resultados (grandes; ficam fora do git)
 experimentos/
-codigos_mestrado/features/
-codigos_mestrado/imagens/
-codigos_mestrado/modelos/
+src/features/
+src/imagens/
+src/modelos/
 
-# Código de terceiros (PanDerm) — baixar do repositório original
-codigos_mestrado/PanDerm/
+# Código de terceiros (PanDerm): fica em arquivo/PanDerm — baixar do repositório original
 
-# Arquivo: o código antigo é versionado; resultados, backups e .git antigo não
-arquivo/paralelos/
-arquivo/experimentos_fluo_complex_backup/
-arquivo/resultados_fewshot/
-arquivo/few-shot.git/
-arquivo/logs/
-arquivo/fewshot/codigo_fewshot/features_view/
+# Arquivo: histórico e backups. Não é mais versionado daqui em diante
+# (o que já foi commitado antes permanece no histórico do git).
+arquivo/
 
 # Artefatos
 __pycache__/
@@ -26,3 +21,6 @@ __pycache__/
 desktop.ini
 *~
 *.csv#
+
+# Configuração local do Claude Code (agentes e comandos em .claude/ são versionados)
+.claude/settings.local.json

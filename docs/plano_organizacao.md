@@ -172,3 +172,28 @@ Padrão: `snake_case`, sem acentos/espaços/hífens, nome pelo que o arquivo **f
 **Duplicados idênticos removidos** (mesmo MD5, continuam no histórico do git): `classificador2.py` (= `classificador-basic.py`), `teste_dadaset_menor.py` (= `smadt.py`), `multi-class-simplifiedv1.py` (= `multi-class-simplified.py`).
 
 **Não renomeado:** as pastas de resultados dentro de `experimentos/` (ex.: `6 - seborreic_keratosis x melanoma`), porque o `classificador_binario.py` as encontra por esse nome em `EXPERIMENT_CLASSES` e elas estão fora do git.
+
+---
+
+## 10. Agente de organização (25/10/2026)
+
+- `ferramentas/auditar_projeto.py` (biblioteca padrão): verifica documentação obrigatória, nomes `snake_case`, binários/arquivos grandes no git, duplicados (MD5), experimentos sem registro, caminhos absolutos, segredos, sintaxe, código no nível do módulo, `except:` genérico, `import *`, funções/arquivos longos, código comentado, falta de semente, e `ruff` quando instalado. Exceção pontual: `# noqa: auditoria`.
+- `.claude/agents/organizador-projeto.md`: agente que roda a auditoria, diagnostica, propõe plano, executa só o aprovado e documenta. Regras fixas: nunca apagar, `git mv`, sem push/tag/commit sem pedido, não alterar lógica científica.
+- `.claude/commands/organizar.md`: comando `/organizar [auditar|corrigir|registrar|estrita]`.
+- Estado na criação: 1 bloqueante, 17 alertas, 63 dicas (principalmente: `classificador_binario.py` sem `main()`, funções longas nos extratores, ausência de `tests/`, `pyproject.toml` e `LICENSE`).
+- **Observação:** `codigos_mestrado/PanDerm/` foi movido para `arquivo/PanDerm/` (fora desta sessão). `config.PANDERM_DIR` e `extrator_panderm.py` ainda apontam para o caminho antigo.
+
+---
+
+## 11. Pasta `codigos_mestrado/` renomeada para `main/` (25/10/2026)
+
+Renomeada pelo autor. As seções 1–10 deste documento são um registro histórico e continuam usando o nome antigo `codigos_mestrado/`; leia-o como `main/`. Atualizados: `README.md`, `.gitignore`, `docs/registro_experimentos.md`, `ferramentas/auditar_projeto.py` e o agente `organizador-projeto`. Os scripts não precisaram mudar: os caminhos vêm de `main/config.py`, calculado a partir da posição do próprio arquivo.
+
+---
+
+## 12. `main/` → `src/` e arquivo fora do git (25/10/2026)
+
+- A pasta de código passou de `main/` para `src/` (nome convencional; evita confusão com a branch `main`). As seções 1–11 usam os nomes antigos (`codigos_mestrado/`, `main/`); leia-os como `src/`. Os scripts não mudaram, pois os caminhos vêm de `src/config.py`.
+- **`arquivo/` deixou de ser versionado** (`.gitignore`): nada novo nem modificado ali entra em commits. O que já foi commitado antes permanece no histórico.
+- **`PanDerm/`** (código de terceiros) fica em `arquivo/PanDerm/`; `config.PANDERM_DIR` aponta para lá, então `extrator_panderm.py` continua funcionando, mas depende de uma pasta fora do git — baixe o PanDerm de novo ao clonar o projeto em outra máquina.
+- Ficaram **de fora do commit** (apagados do disco por fora da sessão, ainda no histórico): `figuras/friedman/*.png`, `referencias/estado_da_arte/*`.

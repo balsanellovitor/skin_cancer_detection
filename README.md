@@ -7,7 +7,7 @@ com SVM, KNN e MLP, com e sem balanceamento por K-Means.
 ## Estrutura
 
 ```
-codigos_mestrado/
+src/
   config.py                         # TODOS os caminhos do projeto
   classificador_binario.py          # classificador binário OFICIAL
   comparacao_desbalanceamento.py    # baseline x SMOTE/ADASYN/focal loss (usado pela medição de custo)
@@ -24,24 +24,33 @@ experimentos/                       # resultados (E01_binario/, ...)    [fora do
 figuras/friedman/                   # diagramas de diferença crítica
 referencias/estado_da_arte/         # artigos e script de comparação
 docs/                               # registro_experimentos.md, plano_organizacao.md
-arquivo/                            # nada foi apagado; ver docs/registro_experimentos.md
+ferramentas/auditar_projeto.py      # auditoria de organização e qualidade (somente leitura)
+.claude/                            # agente organizador-projeto e comando /organizar
+arquivo/                            # nada foi apagado; fora do git daqui em diante (histórico, backups, PanDerm)
 ```
 
 ## Convenções
 - Arquivos e pastas em `snake_case`, sem acentos, espaços ou hífens (módulos Python importáveis).
-- Caminhos só em `codigos_mestrado/config.py`; nenhum script usa caminho absoluto.
+- Caminhos só em `src/config.py`; nenhum script usa caminho absoluto.
 - Um script oficial por experimento; versões antigas ficam em `arquivo/` (e no histórico do git).
 - Dados, modelos e resultados grandes ficam fora do git (`.gitignore`).
 
 ## Como rodar
 1. Ambiente: `pip install -r requirements.txt`.
 2. Classificador binário: ajuste `USE_BALANCAMENTO` (True/False) e as tarefas ativas em
-   `EXPERIMENT_CLASSES` (hoje só 6 e 7), depois `python codigos_mestrado/classificador_binario.py`.
-   Lê `codigos_mestrado/features/` e grava em `experimentos/E01_binario/<tarefa>/<modelo>/resultados-{balanced,unbalanced}/`.
-3. Extrair features: `python codigos_mestrado/extracao/extrator_<familia>.py` (grava em `features/<modelo>/`).
-4. Visualizar features: `python codigos_mestrado/visualizacao/visualizar_features.py`.
-5. Friedman / tabela LaTeX: `python codigos_mestrado/analise/teste_friedman.py` (requer `scikit-posthocs`) e `gerar_tabela_latex.py`.
-6. Custo computacional: `python codigos_mestrado/medicao_custo_computacional.py --help`.
+   `EXPERIMENT_CLASSES` (hoje só 6 e 7), depois `python src/classificador_binario.py`.
+   Lê `src/features/` e grava em `experimentos/E01_binario/<tarefa>/<modelo>/resultados-{balanced,unbalanced}/`.
+3. Extrair features: `python src/extracao/extrator_<familia>.py` (grava em `features/<modelo>/`).
+4. Visualizar features: `python src/visualizacao/visualizar_features.py`.
+5. Friedman / tabela LaTeX: `python src/analise/teste_friedman.py` (requer `scikit-posthocs`) e `gerar_tabela_latex.py`.
+6. Custo computacional: `python src/medicao_custo_computacional.py --help`.
+
+## Manter o projeto organizado
+- `python ferramentas/auditar_projeto.py` — auditoria rápida (nomes, caminhos absolutos, binários no git, duplicados,
+  experimentos sem registro, qualidade do código). Falha (exit 1) se houver item BLOQUEANTE; `--strict` reprova alertas também.
+- `/organizar` (Claude Code) — aciona o agente `organizador-projeto`: `auditar` (padrão, só leitura), `corrigir`
+  (plano + aprovação antes de mexer), `registrar` (atualiza o registro de experimentos), `estrita`.
+- Regra de ouro: rode `/organizar` antes de cada commit grande e antes de qualquer `push`.
 
 ## Documentos
 - `docs/registro_experimentos.md` — qual script gerou cada pasta de resultados.

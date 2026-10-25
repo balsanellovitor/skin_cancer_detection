@@ -5,14 +5,14 @@ movido ou clonado em outra máquina sem editar nenhum script.
 """
 from pathlib import Path
 
-CODE_DIR = Path(__file__).resolve().parent      # .../codigos_mestrado
+CODE_DIR = Path(__file__).resolve().parent      # .../src
 ROOT = CODE_DIR.parent                          # raiz do repositório
 
 # Dados e modelos (fora do git)
 FEATURES_DIR = CODE_DIR / "features"            # <modelo>/<CLASSE>_features_<modelo>.npy
 IMAGES_DIR = CODE_DIR / "imagens"               # <CLASSE>/FLUO_*.jpg
 MODELS_DIR = CODE_DIR / "modelos"               # pesos (DermFoundation, PanDerm)
-PANDERM_DIR = CODE_DIR / "PanDerm"              # código de terceiros
+PANDERM_DIR = ROOT / "arquivo" / "PanDerm"      # código de terceiros (fica no arquivo, fora do git)
 
 # Saídas (fora do git)
 EXPERIMENTS_DIR = ROOT / "experimentos"
