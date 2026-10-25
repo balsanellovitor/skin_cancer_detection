@@ -1,0 +1,18 @@
+# Ambiente usado nos experimentos (Python 3.13). Versões do ambiente atual.
+numpy==2.4.6
+pandas==3.0.1
+scikit-learn==1.8.0
+scipy==1.17.1
+matplotlib==3.10.8
+pillow==12.1.1
+tqdm==4.67.3
+torch==2.11.0
+torchvision==0.26.0
+timm==1.0.26
+open_clip_torch  # extração BiomedCLIP / CLIP
+umap-learn==0.5.12  # visualização de features (feature_viz)
+medmnist==3.0.2     # DUES / DermaMNIST
+scikit-posthocs     # teste de Friedman (friedman.py)
+# Opcionais, não instalados neste ambiente:
+# torch_geometric   # arquivo/fewshot (GNN)
+# tensorflow        # extração DermFoundation

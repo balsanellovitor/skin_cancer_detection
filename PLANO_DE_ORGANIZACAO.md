@@ -1,6 +1,6 @@
 # Plano de Organização do Repositório — skin_cancer_detection
 
-> Status: **PROPOSTA REVISADA** (nenhum arquivo foi movido ou apagado ainda).
+> Status: **EXECUTADO ATÉ A ETAPA 5** em 25/10/2026 (ver seção 7). Nenhum arquivo foi apagado; tudo que saiu do caminho está em `arquivo/`.
 > Diagnóstico: 25/10/2026 · Revisão com as decisões do autor: 25/10/2026
 
 ---
@@ -83,3 +83,41 @@ skin_cancer_detection/
 2. **A2–A4:** concorda em manter `features`, `imagens`, `extractors` e `models` fora do backup?
 3. **A5:** `DUES/`, `experimentos_alt/`, `experimentos_desbalanceamento/`, `feature_viz/`, `PanDerm/` e os scripts soltos fazem parte da dissertação?
 4. Posso fazer a etapa 0 (commit de segurança) e dar `push`?
+
+---
+
+## 7. O que foi feito (25/10/2026)
+
+**Ajuste de rota:** `features/` e `imagens/` ficaram em `codigos_mestrado/` (decisão do autor), então `codigos_mestrado/` virou o centro do código e **não** foram criados `src/` nem `dados/`.
+
+| Etapa | Situação |
+|---|---|
+| 0 | Feita: commits `f55c088` (raiz) e `08adbe5` (few-shot). **Sem push.** |
+| 1 | Feita: `.gitignore`, `README.md`, `REGISTRO_EXPERIMENTOS.md`, `requirements.txt`. |
+| 2 | Feita: `few-shot/.git` (2,8 GB) → `arquivo/few-shot.git/`; `.git` vazio de `codigos_mestrado/` removido (0 objetos). |
+| 3 | Feita: ver mapa abaixo. |
+| 4 | Parcial: caminhos de `classificador.py`, extratores e `dermfoundation` corrigidos; `config.py` **ainda não** criado. |
+| 5 | Parcial: `REGISTRO_EXPERIMENTOS.md` preenchido (itens marcados [inferido] precisam de confirmação). |
+| 6 | Pendente: commit final + tag. |
+
+**Mapa de movimentações**
+
+| Antes | Depois |
+|---|---|
+| `codigos_mestrado/few-shot/features` | `codigos_mestrado/features` |
+| `codigos_mestrado/few-shot/data` | `codigos_mestrado/imagens` |
+| `codigos_mestrado/few-shot/extractors/*.py` | `codigos_mestrado/extracao/` |
+| `codigos_mestrado/few-shot/models/dermfoundation` | `codigos_mestrado/modelos/dermfoundation` |
+| `codigos_mestrado/few-shot/` (resto) | `arquivo/fewshot/codigo_few-shot/` |
+| `codigos_mestrado/zero-shot/` | `arquivo/fewshot/zero-shot/` |
+| `codigos_mestrado/few-shot/results_*` | `arquivo/resultados_fewshot/` |
+| `fewshot_results*`, `results`, `results_multiclass` | `arquivo/resultados_fewshot/` |
+| `classificador-{complexo,otimizacao,basic,GNN}.py`, `classificador2.py` | `arquivo/scripts_antigos/` |
+| `teste*.py`, `zero-1/2.py`, `teste_dadaset_menor.py` | `arquivo/rascunhos/` |
+| `experimentos_fluo_complex/` | `experimentos/E01_binario/` |
+| `experimentos_fluo_complex_backup/` | `arquivo/experimentos_fluo_complex_backup/` |
+| `experimentos_fluo/pipeline.log` | `arquivo/logs/` |
+
+**Decisão tomada por mim (reversível):** `experimentos_fluo_complex/` foi para `experimentos/E01_binario/` (acessível) e não para o backup, porque o `classificador.py` lê e grava nele. Só o `_backup` foi arquivado.
+
+**Pendências:** `DUES/`, `experimentos_alt/`, `experimentos_desbalanceamento/`, `feature_viz/`, `PanDerm/`, `smadt.py`, `tarefas_de_testes.py`, `medicao_memoria.py`, `padrao_desbalanceamento.py` continuam no lugar; as remoções de `all_features_fluo/` e `experimentos_fluo/1..7` continuam **sem commit**; `latex_creater.py`, `classificador-aug.py` e `friedman.py` ainda têm caminhos do Windows.

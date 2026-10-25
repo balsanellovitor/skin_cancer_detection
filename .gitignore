@@ -1,0 +1,33 @@
+# Dados, modelos e resultados (grandes; ficam fora do git)
+arquivo/experimentos_fluo_complex_backup/
+arquivo/resultados_fewshot/
+arquivo/few-shot.git/
+arquivo/logs/
+arquivo/fewshot/codigo_few-shot/features_view/
+experimentos/
+experimentos_alt/
+experimentos_desbalanceamento/
+feature_viz/
+codigos_mestrado/features/
+codigos_mestrado/imagens/
+codigos_mestrado/modelos/
+codigos_mestrado/data/
+codigos_mestrado/custo_computacional_resultados/
+DUES/data/
+DUES/features_cache/
+DUES/resultados_density_uncertainty/
+
+# Código de terceiros (PanDerm) — baixar do repositório original
+codigos_mestrado/PanDerm/
+
+# Artefatos
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.pth
+*.pt
+*.log
+desktop.ini
+*~
+*.csv#

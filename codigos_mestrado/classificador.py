@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 USE_BALANCAMENTO = True
 
 feature_base_folder = "/home/vitorgabriel/Mestrado/skin_cancer_detection/codigos_mestrado/features/"
-EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos_fluo_complex/"
+EXPERIMENTS_ROOT = "/home/vitorgabriel/Mestrado/skin_cancer_detection/experimentos/E01_binario/"
 experiment_folders = [
     os.path.join(EXPERIMENTS_ROOT, d)
     for d in os.listdir(EXPERIMENTS_ROOT)
