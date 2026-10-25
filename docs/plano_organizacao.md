@@ -197,3 +197,12 @@ Renomeada pelo autor. As seções 1–10 deste documento são um registro histó
 - **`arquivo/` deixou de ser versionado** (`.gitignore`): nada novo nem modificado ali entra em commits. O que já foi commitado antes permanece no histórico.
 - **`PanDerm/`** (código de terceiros) fica em `arquivo/PanDerm/`; `config.PANDERM_DIR` aponta para lá, então `extrator_panderm.py` continua funcionando, mas depende de uma pasta fora do git — baixe o PanDerm de novo ao clonar o projeto em outra máquina.
 - Ficaram **de fora do commit** (apagados do disco por fora da sessão, ainda no histórico): `figuras/friedman/*.png`, `referencias/estado_da_arte/*`.
+
+---
+
+## 13. Decisões de publicação (25/10/2026)
+
+- **Registrada a remoção** de `figuras/friedman/*.png` (7), `referencias/estado_da_arte/*` (2 PDFs e `comparacao_estado_da_arte.py`). Seguem no histórico do git; não há mais cópia no disco. `FRIEDMAN_DIR` passou a apontar para `experimentos/figuras_friedman/` (não versionado); `analise/combinar_diagramas.py` precisa que os diagramas sejam gerados de novo.
+- **`arquivo/` removido do índice** (`git rm --cached`): 24 scripts antigos deixam de ser rastreados, mas continuam no disco e no histórico.
+- **Histórico público não será reescrito** (decisão do autor): o GitHub continua com os PDFs de terceiros e `all_features_fluo/*.npy` do commit `6953539`; os commits novos não os reintroduzem.
+- README: nova seção "Dados e dependências fora do git" (imagens, features, modelos, PanDerm, resultados).

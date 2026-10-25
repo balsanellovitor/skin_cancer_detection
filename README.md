@@ -21,8 +21,6 @@ src/
   modelos/                          # pesos: DermFoundation, PanDerm    [fora do git]
   PanDerm/                          # código de terceiros               [fora do git]
 experimentos/                       # resultados (E01_binario/, ...)    [fora do git]
-figuras/friedman/                   # diagramas de diferença crítica
-referencias/estado_da_arte/         # artigos e script de comparação
 docs/                               # registro_experimentos.md, plano_organizacao.md
 ferramentas/auditar_projeto.py      # auditoria de organização e qualidade (somente leitura)
 .claude/                            # agente organizador-projeto e comando /organizar
@@ -34,6 +32,15 @@ arquivo/                            # nada foi apagado; fora do git daqui em dia
 - Caminhos só em `src/config.py`; nenhum script usa caminho absoluto.
 - Um script oficial por experimento; versões antigas ficam em `arquivo/` (e no histórico do git).
 - Dados, modelos e resultados grandes ficam fora do git (`.gitignore`).
+
+## Dados e dependências fora do git
+O repositório guarda só código e documentação. Para reproduzir em outra máquina:
+- **Imagens** (`src/imagens/<CLASSE>/`): dataset FLUO-SC (ACK, BCC, CCE, MEL, NEV, SEK); obtenha com a fonte do dataset.
+- **Features** (`src/features/<modelo>/`): regeneradas com `src/extracao/extrator_*.py` a partir das imagens.
+- **Modelos** (`src/modelos/`): pesos do DermFoundation e checkpoint do PanDerm.
+- **PanDerm** (código de terceiros): clone https://github.com/SiyuanYan1/PanDerm em `arquivo/PanDerm/`
+  (`config.PANDERM_DIR`; só o `extrator_panderm.py` precisa dele).
+- **Resultados** (`experimentos/`): gerados pelos scripts; origem de cada pasta em `docs/registro_experimentos.md`.
 
 ## Como rodar
 1. Ambiente: `pip install -r requirements.txt`.

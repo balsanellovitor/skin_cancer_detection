@@ -21,5 +21,5 @@ E03_DIR = EXPERIMENTS_DIR / "E03_desbalanceamento"  # comparação com SMOTE/ADA
 CUSTO_DIR = CODE_DIR / "custo_computacional_resultados"  # custo dos backbones (artigo)
 VIZ_DIR = EXPERIMENTS_DIR / "visualizacao_features"
 
-# Figuras (versionadas)
-FRIEDMAN_DIR = ROOT / "figuras" / "friedman"   # diagramas de diferença crítica
+# Diagramas de diferença crítica usados por analise/combinar_diagramas.py (não versionados)
+FRIEDMAN_DIR = EXPERIMENTS_DIR / "figuras_friedman"
